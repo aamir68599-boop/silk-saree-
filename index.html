@@ -555,6 +555,7 @@
             align-items: flex-end;
         }
 
+        /* CHANGED: Model Item and Image styles to show full face */
         .model-item {
             flex: 0 0 auto;
             width: 320px;
@@ -562,12 +563,13 @@
             scroll-snap-align: center;
             display: flex;
             justify-content: center;
-            align-items: flex-end;
+            align-items: flex-end; /* Align to bottom */
             position: relative;
             transition: all 0.5s ease;
             opacity: 0.4;
             filter: blur(4px) grayscale(30%);
             transform: scale(0.95);
+            /* Removed overflow: hidden so the image doesn't get cut */
         }
 
         .model-item.active {
@@ -577,11 +579,16 @@
         }
 
         .model-item img {
-            max-height: 100%;
-            max-width: 100%;
-            object-fit: contain;
-            /* Shadow to ground the model */
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Changed to contain so full image fits */
+            object-position: center bottom; /* Aligns image to bottom */
             filter: drop-shadow(0 20px 30px rgba(0,0,0,0.15));
+            transition: transform 0.6s ease;
+        }
+        
+        .model-item:hover img {
+            transform: scale(1.05);
         }
 
         /* Carousel Controls */
