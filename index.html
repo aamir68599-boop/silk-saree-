@@ -411,7 +411,7 @@
             aspect-ratio: 2 / 3.2;
             background: linear-gradient(135deg, #d4af37, #fceabb, #b8860b);
             clip-path: url(#gopuram-arch);
-            padding: 3px; /* Gold border thickness */
+            padding: 3px; 
         }
 
         .arch-inner {
@@ -477,9 +477,411 @@
             text-align: center;
         }
 
+
+        /* ========================================= */
+        /* TRY THE LOOK SECTION                      */
+        /* ========================================= */
+        .try-look-section {
+            background-color: #fff;
+            color: var(--text-dark);
+            display: flex;
+            height: 100vh;
+            max-height: 900px;
+            border-top: 1px solid #eee;
+        }
+
+        /* LEFT: CAROUSEL */
+        .carousel-area {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding-top: 4rem;
+            overflow: hidden;
+        }
+
+        .carousel-header {
+            padding: 0 4rem;
+            margin-bottom: 2rem;
+            z-index: 2;
+        }
+
+        .carousel-header .mini-title {
+            margin-bottom: 0.5rem;
+        }
+
+        .carousel-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 600;
+            color: #111;
+            margin-bottom: 1rem;
+        }
+
+        .carousel-title span {
+            color: var(--maroon);
+        }
+
+        .carousel-subtitle {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 300;
+        }
+
+        /* Carousel Track */
+        .carousel-track-wrapper {
+            flex: 1;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE/Edge */
+            display: flex;
+            align-items: flex-end;
+            padding-bottom: 2rem;
+            /* Mask to fade out edges */
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+        .carousel-track-wrapper::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 2rem;
+            padding: 0 20%; /* Space on sides so items can center */
+            align-items: flex-end;
+        }
+
+        .model-item {
+            flex: 0 0 auto;
+            width: 320px;
+            height: 550px;
+            scroll-snap-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            position: relative;
+            transition: all 0.5s ease;
+            opacity: 0.4;
+            filter: blur(4px) grayscale(30%);
+            transform: scale(0.95);
+        }
+
+        .model-item.active {
+            opacity: 1;
+            filter: blur(0) grayscale(0);
+            transform: scale(1);
+        }
+
+        .model-item img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            /* Shadow to ground the model */
+            filter: drop-shadow(0 20px 30px rgba(0,0,0,0.15));
+        }
+
+        /* Carousel Controls */
+        .carousel-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4rem 2rem 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .nav-arrows {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .arrow-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .arrow-btn:hover {
+            background: #f5f5f5;
+        }
+
+        .arrow-btn svg {
+            width: 20px;
+            height: 20px;
+            stroke: #333;
+        }
+
+        .carousel-info {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .counter {
+            font-size: 0.85rem;
+            color: #666;
+            letter-spacing: 1px;
+        }
+
+        .scroll-hint {
+            font-size: 0.85rem;
+            color: #999;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .scroll-hint::before {
+            content: '•';
+            color: #999;
+        }
+
+        /* RIGHT: PRODUCT PANEL */
+        .product-panel {
+            width: 420px;
+            border-left: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            z-index: 10;
+        }
+
+        .product-panel-header {
+            padding: 2rem 2rem 1rem 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product-panel-header h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .product-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 2rem;
+            scrollbar-width: thin;
+        }
+
+        .product-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .product-item:last-child {
+            border-bottom: none;
+        }
+
+        .product-index {
+            font-size: 0.75rem;
+            color: #ccc;
+            width: 15px;
+        }
+
+        .product-img {
+            width: 60px;
+            height: 75px;
+            background: #f9f9f9;
+            border-radius: 2px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .product-details {
+            flex: 1;
+        }
+
+        .product-category {
+            font-size: 0.65rem;
+            letter-spacing: 1px;
+            color: #999;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+
+        .product-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #222;
+            line-height: 1.3;
+            margin-bottom: 0.3rem;
+        }
+
+        .product-price {
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        .product-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: #bbb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.3s;
+        }
+
+        .action-btn:hover {
+            color: var(--maroon);
+        }
+
+        .action-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.5;
+        }
+
+        /* Bundle Area */
+        .bundle-area {
+            padding: 1.5rem 2rem 2rem 2rem;
+            border-top: 1px solid #eee;
+            background: #fff;
+        }
+
+        .bundle-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .bundle-title {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #222;
+        }
+
+        .bundle-subtitle {
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 0.2rem;
+        }
+
+        .bundle-prices {
+            text-align: right;
+        }
+
+        .old-price {
+            font-size: 0.85rem;
+            color: #aaa;
+            text-decoration: line-through;
+            margin-right: 0.5rem;
+        }
+
+        .new-price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #111;
+        }
+
+        .bundle-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .add-to-bag-btn {
+            flex: 1;
+            background: var(--maroon);
+            color: #fff;
+            border: none;
+            padding: 0.8rem 1rem 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .add-to-bag-btn:hover {
+            background: #871527;
+        }
+
+        .bag-icon-circle {
+            background: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bag-icon-circle svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--maroon);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .heart-btn-lg {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+
+        .heart-btn-lg:hover {
+            border-color: var(--maroon);
+        }
+
+        .heart-btn-lg svg {
+            width: 20px;
+            height: 20px;
+            stroke: #666;
+            fill: none;
+            stroke-width: 1.5;
+        }
+
         /* RESPONSIVE DESIGN */
         @media (max-width: 1200px) {
             .archive-grid { grid-template-columns: repeat(3, 1fr); gap: 3rem 1.5rem; }
+            .try-look-section { flex-direction: column; height: auto; }
+            .product-panel { width: 100%; border-left: none; border-top: 1px solid #eee; }
+            .carousel-area { padding-top: 3rem; }
+            .carousel-controls { padding: 0 2rem 2rem 2rem; }
+            .carousel-header { padding: 0 2rem; }
         }
 
         @media (max-width: 1024px) {
@@ -493,6 +895,8 @@
         @media (max-width: 768px) {
             .archive-grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem 1rem; }
             .archive-section { padding: 4rem 5%; }
+            .model-item { width: 250px; height: 400px; }
+            .carousel-controls { flex-direction: column; gap: 1rem; }
         }
 
         @media (max-width: 600px) {
@@ -504,6 +908,7 @@
             .visit-store-btn { display: none; }
             .archive-grid { grid-template-columns: 1fr; gap: 3rem; }
             .arch-wrapper { max-width: 250px; margin: 0 auto; }
+            .carousel-track { padding: 0 10%; }
         }
     </style>
 </head>
@@ -676,5 +1081,283 @@
         </div>
     </section>
 
+    <!-- ========================================= -->
+    <!-- TRY THE LOOK SECTION                      -->
+    <!-- ========================================= -->
+    <section class="try-look-section">
+        
+        <!-- LEFT: CAROUSEL -->
+        <div class="carousel-area">
+            <div class="carousel-header">
+                <div class="mini-title">
+                    <span class="line"></span> STYLED HEAD TO TOE
+                </div>
+                <h2 class="carousel-title">Try the <span>Look.</span></h2>
+                <p class="carousel-subtitle">Eight looks, styled head to toe. Tap a look to see the pieces.</p>
+            </div>
+
+            <div class="carousel-track-wrapper">
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- Model 1 -->
+                    <div class="model-item" data-name="Burgundy Silk">
+                        <img src="https://aamir68599-boop.github.io/silk-saree-/saree_model_burgundy.png" alt="Burgundy Silk">
+                    </div>
+                    <!-- Model 2 -->
+                    <div class="model-item" data-name="Emerald Green">
+                        <img src="https://aamir68599-boop.github.io/silk-saree-/saree_model_green.png" alt="Emerald Green">
+                    </div>
+                    <!-- Model 3 -->
+                    <div class="model-item" data-name="Ivory & Pink">
+                        <img src="https://aamir68599-boop.github.io/silk-saree-/saree_model_ivory_pink.png" alt="Ivory & Pink">
+                    </div>
+                    <!-- Model 4 -->
+                    <div class="model-item" data-name="Sunset Orange">
+                        <img src="https://aamir68599-boop.github.io/silk-saree-/saree_model_orange.png" alt="Sunset Orange">
+                    </div>
+                    <!-- Model 5 -->
+                    <div class="model-item" data-name="Burgundy Silk">
+                        <img src="https://aamir68599-boop.github.io/silk-saree-/saree_model_burgundy.png" alt="Burgundy Silk">
+                    </div>
+                    <!-- Model 6 -->
+                    <div class="model-item" data-name="Emerald Green">
+                        <img src="https://aamir68599-boop.github.io/silk-saree-/saree_model_green.png" alt="Emerald Green">
+                    </div>
+                    <!-- Model 7 -->
+                    <div class="model-item active" data-name="Ivory & Pink">
+                        <img src="https://aamir68599-boop.github.io/silk-saree-/saree_model_ivory_pink.png" alt="Ivory & Pink">
+                    </div>
+                    <!-- Model 8 -->
+                    <div class="model-item" data-name="Sunset Orange">
+                        <img src="https://aamir68599-boop.github.io/silk-saree-/saree_model_orange.png" alt="Sunset Orange">
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-controls">
+                <div class="nav-arrows">
+                    <button class="arrow-btn" id="prevBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    </button>
+                    <button class="arrow-btn" id="nextBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                </div>
+                
+                <div class="carousel-info">
+                    <span class="counter" id="counterText">7 of 8 · Ivory & Pink</span>
+                    <span class="scroll-hint">Scroll or drag</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: PRODUCT PANEL -->
+        <div class="product-panel">
+            <div class="product-panel-header">
+                <h3>In this look</h3>
+            </div>
+            
+            <div class="product-list">
+                <!-- 1. Saree -->
+                <div class="product-item">
+                    <span class="product-index">1</span>
+                    <div class="product-img">
+                        <img src="https://aamir68599-boop.github.io/silk-saree-/saree_model_ivory_pink.png" alt="Saree">
+                    </div>
+                    <div class="product-details">
+                        <span class="product-category">NOOLAM · SAREE</span>
+                        <h4 class="product-name">Ivory & Pink Kanjivaram</h4>
+                        <span class="product-price">₹32,000</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="action-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+                        <button class="action-btn"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+                    </div>
+                </div>
+
+                <!-- 2. Blouse -->
+                <div class="product-item">
+                    <span class="product-index">2</span>
+                    <div class="product-img">
+                        <img src="https://aamir68599-boop.github.io/silk-saree-/saree_model_burgundy.png" alt="Blouse">
+                    </div>
+                    <div class="product-details">
+                        <span class="product-category">NOOLAM · BLOUSE</span>
+                        <h4 class="product-name">Burgundy Silk Blouse</h4>
+                        <span class="product-price">₹4,200</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="action-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+                        <button class="action-btn"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+                    </div>
+                </div>
+
+                <!-- 3. Choker -->
+                <div class="product-item">
+                    <span class="product-index">3</span>
+                    <div class="product-img">
+                        <img src="https://aamir68599-boop.github.io/silk-saree-/saree_model_green.png" alt="Choker">
+                    </div>
+                    <div class="product-details">
+                        <span class="product-category">NOOLAM · CHOKER</span>
+                        <h4 class="product-name">Emerald Temple Choker</h4>
+                        <span class="product-price">₹9,400</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="action-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+                        <button class="action-btn"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+                    </div>
+                </div>
+
+                <!-- 4. Jhumkas -->
+                <div class="product-item">
+                    <span class="product-index">4</span>
+                    <div class="product-img">
+                        <img src="https://aamir68599-boop.github.io/silk-saree-/saree_model_orange.png" alt="Jhumkas">
+                    </div>
+                    <div class="product-details">
+                        <span class="product-category">NOOLAM · JHUMKAS</span>
+                        <h4 class="product-name">Sunset Orange Jhumkas</h4>
+                        <span class="product-price">₹4,600</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="action-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+                        <button class="action-btn"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+                    </div>
+                </div>
+
+                <!-- 5. Ottiyanam -->
+                <div class="product-item">
+                    <span class="product-index">5</span>
+                    <div class="product-img">
+                        <img src="https://aamir68599-boop.github.io/silk-saree-/saree_model_ivory_pink.png" alt="Ottiyanam">
+                    </div>
+                    <div class="product-details">
+                        <span class="product-category">NOOLAM · OTTIYANAM</span>
+                        <h4 class="product-name">Ivory Motif Ottiyanam</h4>
+                        <span class="product-price">₹15,000</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="action-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+                        <button class="action-btn"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+                    </div>
+                </div>
+
+                <!-- 6. Bangles -->
+                <div class="product-item">
+                    <span class="product-index">6</span>
+                    <div class="product-img">
+                        <img src="https://aamir68599-boop.github.io/silk-saree-/saree_model_burgundy.png" alt="Bangles">
+                    </div>
+                    <div class="product-details">
+                        <span class="product-category">NOOLAM · BANGLES</span>
+                        <h4 class="product-name">Burgundy & Gold Bangle Stack</h4>
+                        <span class="product-price">₹3,800</span>
+                    </div>
+                    <div class="product-actions">
+                        <button class="action-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
+                        <button class="action-btn"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bundle Area -->
+            <div class="bundle-area">
+                <div class="bundle-header">
+                    <div>
+                        <h4 class="bundle-title">Complete the look</h4>
+                        <p class="bundle-subtitle">Bundle all 6 pieces · save 10%</p>
+                    </div>
+                    <div class="bundle-prices">
+                        <span class="old-price">₹69,000</span>
+                        <span class="new-price">₹62,100</span>
+                    </div>
+                </div>
+                <div class="bundle-actions">
+                    <button class="add-to-bag-btn">
+                        Add full look to bag
+                        <span class="bag-icon-circle">
+                            <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                        </span>
+                    </button>
+                    <button class="heart-btn-lg">
+                        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTTOM TICKER (Same as Hero) -->
+    <div class="ticker-wrap" style="background: var(--maroon); color: var(--gold);">
+        <div class="ticker">
+            <span><span class="diamond">✦</span> TRY THE LOOK Eight Kanjivaram looks, styled head to toe</span>
+            <span><span class="diamond">✦</span> PURE ZARI Silver-core zari woven into every temple border</span>
+            <span><span class="diamond">✦</span> THE RACK Browse the full rail of silks</span>
+            <span><span class="diamond">✦</span> BRIDAL Heirloom Kanchipuram, one saree at a time</span>
+            
+            <span><span class="diamond">✦</span> TRY THE LOOK Eight Kanjivaram looks, styled head to toe</span>
+            <span><span class="diamond">✦</span> PURE ZARI Silver-core zari woven into every temple border</span>
+            <span><span class="diamond">✦</span> THE RACK Browse the full rail of silks</span>
+            <span><span class="diamond">✦</span> BRIDAL Heirloom Kanchipuram, one saree at a time</span>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT FOR CAROUSEL -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const track = document.getElementById('carouselTrack');
+            const items = document.querySelectorAll('.model-item');
+            const counterText = document.getElementById('counterText');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const wrapper = document.querySelector('.carousel-track-wrapper');
+
+            // Center detection based on scroll
+            wrapper.addEventListener('scroll', () => {
+                const center = wrapper.scrollLeft + wrapper.offsetWidth / 2;
+                let closestItem = null;
+                let minDistance = Infinity;
+                let closestIndex = 0;
+
+                items.forEach((item, index) => {
+                    const itemCenter = item.offsetLeft + item.offsetWidth / 2;
+                    const distance = Math.abs(center - itemCenter);
+                    
+                    if (distance < minDistance) {
+                        minDistance = distance;
+                        closestItem = item;
+                        closestIndex = index;
+                    }
+                });
+
+                // Remove active class from all
+                items.forEach(item => item.classList.remove('active'));
+                
+                // Add active class to closest
+                if (closestItem) {
+                    closestItem.classList.add('active');
+                    const name = closestItem.getAttribute('data-name');
+                    // Format: "7 of 8 · Ivory & Pink"
+                    counterText.textContent = `${closestIndex + 1} of 8 · ${name}`;
+                }
+            });
+
+            // Scroll on button click
+            const scrollAmount = 320 + 32; // item width + gap
+
+            prevBtn.addEventListener('click', () => {
+                wrapper.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            });
+
+            nextBtn.addEventListener('click', () => {
+                wrapper.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            });
+
+            // Initialize first active state (centered)
+            setTimeout(() => {
+                wrapper.scrollLeft = (wrapper.scrollWidth - wrapper.clientWidth) / 2;
+            }, 100);
+        });
+    </script>
 </body>
 </html>
